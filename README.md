@@ -29,6 +29,7 @@ Une case vide dans la dernière colonne signifie que c'est automatique.
 | | Liste filtrable de fichiers (respecte `.gitignore`), sélection multiple | `**<Tab>`, `cd **<Tab>` |
 | | Seulement les fichiers modifiés ou nouveaux, avec leur diff à droite | `git add/diff/restore **<Tab>` |
 | | Complétions de kubectl, npm, op, pip, toolbox et dotfiles | `Tab` |
+| **bash** : recherche | Recherche dans les fichiers à chaque frappe (rg), aperçu sur la ligne trouvée, ouverture dans l'éditeur à cette ligne ; plusieurs résultats cochés vont dans la liste quickfix de nvim | `Alt-G` (`Tab` pour cocher) |
 | **bash** : édition | Effacer jusqu'à l'espace ou au `/` précédent / suivant | `Ctrl-Backspace` / `Ctrl-Suppr` |
 | | Demande en langage naturel transformée en commande par Claude Code | `Alt-A` (`Ctrl-_` pour revenir) |
 | | `**` parcourt les sous-dossiers ; `>` n'écrase pas un fichier existant | `ls **/*.py`, `>\|` pour forcer |
@@ -196,6 +197,10 @@ suivante.
   fichiers), `Ctrl-R` cherche dans l'historique. Après `git add`, `git diff` et
   `git restore`, `**<Tab>` ne propose que les fichiers modifiés ou nouveaux,
   avec leur diff à droite.
+- **Recherche** : `Alt-G` cherche dans les fichiers du dossier courant (le texte
+  déjà tapé sert de recherche de départ). `Entrée` ouvre l'éditeur sur la ligne,
+  et la commande est ajoutée à l'historique (`↑` pour y revenir) ; avec
+  plusieurs résultats cochés (`Tab`), `:cn` / `:cp` passent de l'un à l'autre.
 - **Claude** : taper une demande en langage naturel sur la ligne de commande,
   puis `Alt-A` : Claude Code la remplace par une commande, à relire avant de la
   lancer (`Ctrl-_` revient à la demande). Sur une machine sans `claude`, `Alt-A`
