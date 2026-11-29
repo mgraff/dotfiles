@@ -2,13 +2,20 @@
 # Morceau en cours, pour la barre d'état de tmux :
 #   « <icône> Artiste – Titre » dans le style $1 en lecture, $2 en pause
 # Rien si aucune source ne joue (lecteur fermé, pas de session graphique…).
+# Avec --raise (clic sur le morceau dans la barre) : affiche au premier plan
+# le lecteur de la source qui serait affichée.
 #
 # Sources, par ordre de priorité : la première en lecture l'emporte, sinon
 # la première en pause. Pour en ajouter une, écrire une fonction source_<nom>
-# qui remplit state (Playing ou Paused), icon et text, ou échoue, puis
-# ajouter <nom> à la liste.
+# qui remplit state (Playing ou Paused), icon, text et player (nom MPRIS du
+# lecteur, pour --raise), ou échoue, puis ajouter <nom> à la liste.
 sources=(spotify)
 
+raise=
+if [[ ${1-} == --raise ]]; then
+    raise=1
+    shift
+fi
 play_style=${1:-default} pause_style=${2:-default}
 max=40  # longueur maximale du texte
 icon_pause=$''
@@ -24,6 +31,7 @@ mpris_get() {
 # $1 : nom du lecteur sur le bus (org.mpris.MediaPlayer2.<nom>)
 mpris() {
     local meta str='"((\\.|[^"\\])*)"'
+    player=$1
     state=$(mpris_get "$1" PlaybackStatus) || return 1
     [[ $state =~ \"(Playing|Paused)\" ]] || return 1
     state=${BASH_REMATCH[1]}
@@ -43,17 +51,25 @@ source_spotify() {
     mpris spotify
 }
 
-best= best_icon= best_text=
+best= best_icon= best_text= best_player=
 for name in "${sources[@]}"; do
-    state= icon= text=
+    state= icon= text= player=
     source_"$name" || continue
     if [[ $state == Playing ]]; then
-        best=Playing best_icon=$icon best_text=$text
+        best=Playing best_icon=$icon best_text=$text best_player=$player
         break
     fi
-    [[ -z $best ]] && best=Paused best_icon=$icon_pause best_text=$text
+    [[ -z $best ]] && best=Paused best_icon=$icon_pause best_text=$text best_player=$player
 done
 [[ -n $best ]] || exit 0
+
+# Méthode Raise de MPRIS : le lecteur passe au premier plan
+if [[ -n $raise ]]; then
+    [[ -n $best_player ]] &&
+        busctl --user --timeout=2 call "org.mpris.MediaPlayer2.$best_player" \
+            /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2 Raise 2>/dev/null
+    exit 0
+fi
 
 (( ${#best_text} > max )) && best_text="${best_text:0:max-1}…"
 best_text=${best_text//#/##}  # « # » introduit un format pour tmux
