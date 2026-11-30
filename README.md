@@ -20,6 +20,7 @@ Une case vide dans la dernière colonne signifie que c'est automatique.
 | | git : branche, opération en cours (`REBASING 1/3`, `MERGING`…), état (conflit, stash, modifié, indexé, non suivi, avance/retard) | |
 | | compose : projet, services en marche / déclarés, services arrêtés, healthcheck en échec, redémarrage en boucle, fichier modifié depuis le lancement (docker ou podman) | |
 | | Code de retour, durée si plus de 2 s, heure ; `❯` rouge après un échec | |
+| | Terminal remis en état avant chaque prompt : plus de caractères parasites (`0;65;30M`, `^[[I`) après une connexion ssh coupée ou un programme plein écran tué | |
 | **bash** : historique | 10 000 commandes horodatées, sans doublons ; chaque commande est écrite dans le fichier dès son lancement (visible dans les terminaux ouverts ensuite), fichier dédoublonné à la fermeture du shell | |
 | | Recherche par sous-chaîne du texte déjà tapé, insensible à la casse | `↑` / `↓` |
 | | Recherche floue dans une liste fzf | `Ctrl-R` |
