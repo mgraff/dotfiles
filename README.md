@@ -48,7 +48,7 @@ Une case vide dans la dernière colonne signifie que c'est automatique.
 | | Souris, 100 000 lignes d'historique, numérotation à partir de 1 | |
 | | Copie en mode vi vers le presse-papiers, y compris depuis un hôte distant (OSC 52) | `Ctrl-A [`, `Entrée` |
 | | Onglets : badges synchronisation, SSH, root, mode copie, zoom | |
-| | Barre : morceau Spotify en cours, nom d'hôte, services systemd en échec, redémarrage nécessaire, heure | |
+| | Barre : morceau Spotify en cours (un clic affiche le lecteur), nom d'hôte, services systemd en échec, redémarrage nécessaire, heure | |
 | | Configuration rechargée dans le serveur en cours à chaque mise à jour | |
 | **nvim** | Numéros de ligne, recherche smartcase, annulations conservées, espaces visibles, texte copié surligné | |
 | | Presse-papiers du système (OSC 52 en SSH) | `y`, `p` |
@@ -64,6 +64,7 @@ Une case vide dans la dernière colonne signifie que c'est automatique.
 | | Connexions partagées par hôte, ouvertes 10 min | `ssh -O exit hôte`, `ssh -S none hôte` |
 | | Connexion morte détectée en 2 min, hôte injoignable abandonné en 10 s | |
 | | Hôte inconnu accepté sans question, clé changée refusée ; clé ajoutée à l'agent ; noms d'hôtes complétables | |
+| | Agent transmis (`ssh -A`) toujours utilisable dans les panes tmux, même ouverts par une connexion fermée depuis | |
 | **1password** | Clés SSH gardées dans 1Password, chaque utilisation approuvée dans l'application (si son agent SSH est activé) | |
 | | Shell plugins du CLI : `gh`, `glab`… authentifiés via 1Password | `op plugin init gh` |
 | **dig** | Seulement la réponse | `dig +all` pour tout |
@@ -86,6 +87,8 @@ Les fichiers déjà présents à la place des nouveaux sont déplacés dans
 ```
 install.sh              installe et met à jour (devient la commande « dotfiles »)
 tests/e2e.sh            teste une branche dans un HOME jetable (--debian, --fedora : conteneur)
+.github/workflows/      CI GitHub : shellcheck et tests/e2e.sh à chaque push
+.shellcheckrc           réglages de shellcheck
 CLAUDE.md               consignes pour Claude Code
 bash/home/…             ~/.bashrc, ~/.inputrc, ~/.bashrc.d/…
                         et la complétion de la commande dotfiles
@@ -166,7 +169,7 @@ Les autres shells ouverts, et ceux mis à jour par le timer, affichent un rappel
 
 ## Modifier la configuration
 
-Modifier dans ce dépôt (`~/repositories/dotfiles`), commiter et pousser, puis
+Modifier dans un clone de ce dépôt, commiter et pousser, puis
 `dotfiles update` pour appliquer tout de suite. Ne pas modifier les fichiers de
 `~` : ce sont des liens vers une version extraite, remplacée à la mise à jour
 suivante.
@@ -198,7 +201,8 @@ suivante.
 - **fzf** : `**<Tab>` ouvre une liste filtrable (`Tab` pour cocher plusieurs
   fichiers), `Ctrl-R` cherche dans l'historique. Après `git add`, `git diff` et
   `git restore`, `**<Tab>` ne propose que les fichiers modifiés ou nouveaux,
-  avec leur diff à droite.
+  avec leur diff à droite. Dans toutes les listes fzf, `Shift-↑` / `Shift-↓`
+  font défiler l'aperçu par demi-page.
 - **Recherche** : `Alt-G` cherche dans les fichiers du dossier courant (le texte
   déjà tapé sert de recherche de départ). `Entrée` ouvre l'éditeur sur la ligne,
   et la commande est ajoutée à l'historique (`↑` pour y revenir) ; avec
@@ -226,7 +230,10 @@ suivante.
   restent ouvertes 10 minutes : `ssh -O exit hôte` pour fermer, `ssh -S none
   hôte` pour une connexion séparée. Un hôte inconnu est accepté sans question ;
   une clé d'hôte qui a changé est toujours refusée. Un hôte injoignable
-  échoue au bout de 10 s.
+  échoue au bout de 10 s. Avec un agent transmis (`ssh -A`), les shells de
+  tmux passent par le lien `~/.ssh/agent.sock`, que chaque nouvelle connexion
+  fait pointer vers son agent : un pane ouvert pendant une connexion fermée
+  depuis garde un agent valide.
 - **1password** : activer l'agent dans l'application (Paramètres >
   Développeur > Agent SSH) et y importer ou créer les clés. ssh l'utilise dès
   que son socket existe (`~/.1password/agent.sock`), sinon il garde l'agent du
