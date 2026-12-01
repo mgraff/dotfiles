@@ -65,9 +65,13 @@
 	date = iso-local
 
 [status]
-	# Statut court (deux colonnes) avec la branche et l'avance/le retard
-	short = true
-	branch = true
+	# Format long (sections « à commiter », « non indexé », « non suivi »),
+	# plus lisible que le format court à deux colonnes ; nombre de stashs
+	showStash = true
+
+[advice]
+	# Sans les lignes d'aide (« use "git add <file>..." … ») de git status
+	statusHints = false
 
 [grep]
 	# git grep : numéros de ligne, expressions régulières Perl

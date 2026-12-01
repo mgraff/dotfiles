@@ -56,7 +56,7 @@ Une case vide dans la dernière colonne signifie que c'est automatique.
 | | Messages de commit : repères à 50 et 72 colonnes, retour à la ligne à 72 | |
 | **git** | `pull` en rebase avec autostash, premier `push` qui crée la branche distante, `fetch` qui nettoie | |
 | | Diffs plus lisibles (blocs déplacés), conflits avec la version d'origine (zdiff3), résolutions retenues (rerere) | |
-| | `log` sur une ligne par commit, qui suit les renommages ; `status` court ; branches récentes en premier ; tags triés par version | `git log --format=medium` pour le détail |
+| | `log` sur une ligne par commit, qui suit les renommages ; `status` en sections, sans lignes d'aide, avec le nombre de stashs ; branches récentes en premier ; tags triés par version | `git log --format=medium` pour le détail |
 | | Diff sous le message de commit, commande mal tapée corrigée après confirmation | |
 | | Dépôts GitHub clonés en https, poussés en ssh | |
 | | Identité propre à chaque machine, signalée si absente ; fichiers ignorés partout (éditeurs, `.venv`…) | `git config --global` |
